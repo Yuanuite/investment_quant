@@ -1,0 +1,68 @@
+# Investment Quant — 用户配置
+# 所有字段均可选：未设置时使用 sop/config.py 中的 dataclass 默认值
+
+data:
+  # K 线数据源: baostock | tushare | synthetic
+  source_kline: baostock
+  # 财务数据源: tushare | baostock | synthetic
+  source_fundamental: tushare
+  # Tushare token（财务数据需要）
+  tushare_token: "f2763c20f90f93049306cf7beb6517f22f4494e82f4bb679e33dfbc3"
+  # 复权方式: forward（前复权，推荐）| backward（后复权）| none（不复权，仅原始价）
+  adjustment: forward
+  # 股票池: 空 = 从 data/raw/ 自动发现
+  symbols: []
+
+# 标的池筛选: 限定回测/因子研究的股票范围
+universe:
+  # 模式: all（全部）| sw_industry（申万行业）| concept（概念板块）| union（并集）| intersect（交集）
+  mode: all
+  # 申万行业筛选（mode=sw_industry/union/intersect 时生效）
+  sw_industries: []
+  # 概念板块筛选（mode=concept/union/intersect 时生效）
+  # 示例: ["半导体概念", "国产芯片", "人工智能", "5G概念", "算力概念"]
+  concepts: []
+
+backtest:
+  start_date: "2020-01-01"
+  end_date: "2025-12-31"
+  initial_cash: 1000000.0
+  # 调仓频率: daily | monthly | quarterly
+  rebalance_frequency: monthly
+  # 基准指数（用于 Alpha/Beta 拆解）
+  benchmark: "sh.000300"  # CSI 300
+
+portfolio:
+  # 模式: single（单策略）| core_satellite（70/30 拆分）
+  mode: single
+  # Core-Satellite 模式下的参数
+  core_pct: 0.70
+  satellite_pct: 0.30
+  core_symbol: "sh.510300"  # CSI 300 ETF
+
+risk:
+  max_position_pct: 0.15
+  max_drawdown_pct: 0.20
+  max_positions: 10
+  max_monthly_turnover: 0.40
+
+alpha_weights:
+  momentum: 1.0
+  mean_reversion: 1.0
+  value_gate: 1.5
+  valuation_quantile: 1.0
+  quality_composite: 1.0
+
+# 价值因子参数（分层决策 — Layer 1 门控）
+value:
+  pe_percentile_low: 0.30      # PE分位 < 此值视为低估
+  pe_percentile_high: 0.70     # PE分位 > 此值视为高估
+  roe_min_5y: 0.15             # 5年ROE均值最低门槛
+  roe_std_max_5y: 0.05         # 5年ROE标准差天花板
+  fcf_positive_years: 5        # 连续FCF为正最低年数
+  dividend_years: 3            # 连续分红最低年数
+  bond_yield_10y: 0.028        # 10年期国债收益率
+  # 分层仓位上限
+  tier_gold_max_pct: 0.15      # 通过全部价值门槛
+  tier_silver_max_pct: 0.10    # 通过部分门槛
+  tier_none_max_pct: 0.05      # 仅量价信号，无价值背书

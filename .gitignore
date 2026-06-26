@@ -1,0 +1,48 @@
+# Data files (large)
+data/raw/
+data/factors/
+data/clean/
+data/signals/
+data/approved/
+data/concept_*
+data/sw_industry.*
+stock_daily.parquet
+*.parquet
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Reports (generated, except docs/)
+reports/result.*
+reports/walkforward.*
+reports/oos_decay.*
+reports/experiments.*
+reports/pseudo_forward/
+reports/backtest_viewer.html
+reports/quarterly_reports/
+
+# Personal / transient
+.claude/scheduled_tasks.json
+.claude/scheduled_tasks.lock
+.claude/settings.json
+data/logs/
+launchd/
+outputs/
+log_record/
+research/
+docs/API_REFERENCE.md
+docs/DEMO.md
+docs/USAGE_GUIDE.md
+config.local.yaml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Config with tokens
+config.local.yaml

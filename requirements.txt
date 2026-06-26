@@ -1,0 +1,9 @@
+pandas>=2.0
+
+# 可选：A股数据源
+# BaoStock — 主力 K 线数据（pip install baostock -i https://pypi.org/simple）
+# Tushare — 财务/基本面补充
+
+# 可选：机器学习
+# lightgbm>=4.0
+# scikit-learn>=1.3
