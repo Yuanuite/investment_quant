@@ -23,7 +23,7 @@ python scripts/generate_web_report.py
 open reports/backtest_viewer.html
 ```
 
-> 📈 在线查看：[yuanuite.github.io/investment_quant](https://yuanuite.github.io/investment_quant)（部署后生效）
+> 📈 在线查看：[yuanuite.github.io/investment_quant](https://yuanuite.github.io/investment_quant)
 
 ## 🏗️ 项目架构
 
